@@ -44,6 +44,7 @@ wheels/
 .installed.cfg
 *.egg
 MANIFEST
+.python-version
 
 # Virtual environments
 venv/
@@ -71,7 +72,8 @@ temp/
 # UV
 uv.lock
 
-.python-version
+# Ruff
 .ruff_cache
 
+# Node
 node_modules/

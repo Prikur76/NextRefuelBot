@@ -13,6 +13,7 @@ from .routes.car_routes import router as cars_router
 from .routes.fuel_routes import router as fuel_router
 from .routes.region_routes import router as regions_router
 from .routes.user_routes import router as users_router
+from .routes.setup_routes import router as setup_router
 from .routes.zone_routes import router as zones_router
 from core.config.database import db_manager
 from core.config.settings import settings
@@ -93,8 +94,9 @@ def create_fastapi_app() -> FastAPI:
     # Подключаем роутеры
     app.include_router(auth_router, prefix="/api/v1")
     app.include_router(users_router, prefix="/api/v1")
+    app.include_router(setup_router, prefix="/api/v1")
     app.include_router(fuel_router, prefix="/api/v1")
-    app.include_router(cars_router, prefix="/api/v1")
+    app.include_router(cars_router, prefix="/api/v1")    
     app.include_router(zones_router, prefix="/api/v1")
     app.include_router(regions_router, prefix="/api/v1")
 

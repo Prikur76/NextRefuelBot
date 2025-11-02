@@ -3,7 +3,7 @@
 from typing import Optional
 
 from passlib.context import CryptContext
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 
 from .base_repository import BaseRepository
 from ..models.user_table import UserTable
@@ -98,3 +98,20 @@ class UserRepository(BaseRepository[UserTable, UserEntity]):
             result = await session.execute(stmt)
             await session.commit()
             return result.rowcount > 0
+        
+    async def get_count(self) -> int:
+        """Получить количество пользователей в системе"""
+        async with self.session_factory() as session:
+            from infrastructure.db.models.user_table import UserTable
+            result = await session.execute(select(func.count(UserTable.id)))
+            return result.scalar()
+
+    async def get_by_role(self, role: str) -> list:
+        """Получить пользователей по роли"""
+        async with self.session_factory() as session:
+            from infrastructure.db.models.user_table import UserTable
+            result = await session.execute(
+                select(UserTable).where(UserTable.role == role)
+            )
+            users = result.scalars().all()
+            return [user.to_entity() for user in users]

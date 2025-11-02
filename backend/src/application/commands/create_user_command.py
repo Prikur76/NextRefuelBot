@@ -28,12 +28,31 @@ class CreateUserCommand:
 
     async def _create_new_user(self, user_data: UserCreateDTO) -> UserEntity:
         """Создание нового пользователя"""
-        user_entity = UserEntity.create_from_telegram(
-            telegram_id=user_data.telegram_id,
-            username=user_data.username,
-            full_name=user_data.full_name,
-            role=user_data.role
-        )
+        # Проверяем, можно ли создать пользователя с ролью 'main'
+        if user_data.role == "main":
+            existing_main_users = await self.user_repository.get_by_role("main")
+            if existing_main_users:
+                raise ValueError("Главный администратор уже существует в системе")
+
+        # Создаем сущность пользователя
+        if user_data.password:
+            # Создаем администратора с паролем
+            user_entity = UserEntity.create_admin_user(
+                username=user_data.username or "admin",
+                full_name=user_data.full_name or "Администратор",
+                email=user_data.email or f"{user_data.username}@txnxt.ru",
+                password=user_data.password,
+                telegram_id=user_data.telegram_id
+            )
+            user_entity.role = user_data.role
+        else:
+            # Обычный пользователь из Telegram
+            user_entity = UserEntity.create_from_telegram(
+                telegram_id=user_data.telegram_id,
+                username=user_data.username,
+                full_name=user_data.full_name,
+                role=user_data.role
+            )
 
         # Устанавливаем дополнительные поля если предоставлены
         if user_data.email:
@@ -70,6 +89,14 @@ class CreateUserCommand:
             updates['region_id'] = user_data.region_id
 
         if updates:
+            existing_user.update_profile(**updates)
+            await self.user_repository.save(existing_user)
+        
+        # Обновление пароля
+        if user_data.password:
+            existing_user.set_password(user_data.password)
+
+        if updates or user_data.password:
             existing_user.update_profile(**updates)
             await self.user_repository.save(existing_user)
 
