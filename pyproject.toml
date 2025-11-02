@@ -1,0 +1,31 @@
+[project]
+name = "nextrefuelbot"
+version = "0.1.0"
+description = "Next Refuel Bot"
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "aiohttp>=3.13.2",
+    "aiosqlite>=0.21.0",
+    "apscheduler>=3.11.0",
+    "dependency-injector>=4.48.2",
+    "editorconfig-checker>=3.4.0",
+    "fastapi[standard]>=0.120.0",
+    "google-auth>=2.42.0",
+    "gspread>=6.2.1",
+    "httpx>=0.28.1",
+    "loguru>=0.7.3",
+    "passlib>=1.7.4",
+    "polars>=1.34.0",
+    "pre-commit>=4.3.0",
+    "pydantic>=2.11.10",
+    "pydantic-settings>=2.11.0",
+    "pyjwt>=2.10.1",
+    "python-telegram-bot>=22.5",
+    "pyzbar>=0.1.9",
+    "reportlab>=4.4.4",
+    "ruff==0.14.2",
+    "sqlalchemy[asyncio]>=2.0.44",
+    "uvicorn>=0.38.0",
+    "xlsxwriter>=3.2.9",
+]
